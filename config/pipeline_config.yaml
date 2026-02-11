@@ -1,0 +1,42 @@
+# Document Indexing Pipeline Configuration
+# ------------------------------------------
+# Customize the pipeline behavior by modifying these settings.
+
+# File routing configuration
+file_routing:
+  mime_types:
+    - "text/plain"
+    - "application/pdf"
+
+# Text file converter settings
+text_converter:
+  encoding: "utf-8"
+
+# PDF converter settings
+pdf_converter:
+  extraction_mode: "plain"
+
+# Document cleaning settings
+cleaner:
+  remove_empty_lines: true
+  remove_extra_whitespaces: true
+  remove_repeated_substrings: false
+
+# Document splitting settings
+splitter:
+  split_by: "period"       # Options: word, sentence, period, page, passage
+  split_length: 250         # Number of units per chunk
+  split_overlap: 30         # Overlap between chunks (in units)
+
+# Embedding settings
+embedder:
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  batch_size: 32
+  normalize_embeddings: false
+  progress_bar: true
+
+# Document store settings
+document_store:
+  type: "memory"            # Currently only InMemoryDocumentStore is supported
+  embedding_similarity_function: "dot_product"  # Options: dot_product, cosine
+  duplicate_policy: "overwrite"  # Options: overwrite, skip, none
